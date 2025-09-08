@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_movies
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: moviesdb
+      MYSQL_USER: abdo
+      MYSQL_PASSWORD: abdo_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  etl:
+    build:
+      context: ./docker
+    container_name: etl_movies
+    depends_on:
+      - mysql
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+    working_dir: /app/src
+    command: tail -f /dev/null
+    tty: true
+
+volumes:
+  mysql_data:

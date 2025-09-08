@@ -1,0 +1,23 @@
+# Large data files
+/data/
+*.sql
+*.sql.gz
+*.tsv
+
+# Generated files
+*.png
+*.jpg
+*.jpeg
+
+# Python environments
+__pycache__/
+*.pyc
+venv/
+env/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Temporary ETL files
+etl
