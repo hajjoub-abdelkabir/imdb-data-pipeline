@@ -1,0 +1,14 @@
+title = "Repository secret-scanning policy"
+
+# Gitleaks is authoritative. These allow-list entries match only explicit
+# placeholder values; files and surrounding lines remain fully scanned.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Documented environment placeholder values"
+regexTarget = "secret"
+regexes = [
+  '''(?i)^replace_with_(your|a|a_different)_[a-z0-9_]+$''',
+  '''^REPLACE_(USER|PASSWORD|SERVICE)$''',
+]

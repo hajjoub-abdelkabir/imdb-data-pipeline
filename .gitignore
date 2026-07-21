@@ -1,13 +1,11 @@
 # Large data files
 /data/
-*.sql
-*.sql.gz
+backups/
+dumps/
+local-data/
 *.tsv
 *.dump
 *.dmp
-*.db
-*.sqlite
-*.sqlite3
 
 # Generated files
 *.png
