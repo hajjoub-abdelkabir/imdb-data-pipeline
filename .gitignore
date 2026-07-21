@@ -1,8 +1,11 @@
 # Large data files
 /data/
-*.sql
-*.sql.gz
+backups/
+dumps/
+local-data/
 *.tsv
+*.dump
+*.dmp
 
 # Generated files
 *.png
@@ -14,6 +17,18 @@ __pycache__/
 *.pyc
 venv/
 env/
+.env
+.env.*
+!.env.example
+*.local
+config.local.*
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+my.cnf
+docker-compose.override.yml
 
 # System files
 .DS_Store

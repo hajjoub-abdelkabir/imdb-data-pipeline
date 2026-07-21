@@ -1,15 +1,24 @@
+import os
 import pandas as pd
 import mysql.connector
+
+
+def require_env(name):
+    value = os.getenv(name)
+    if not value:
+        raise RuntimeError(f"Missing required environment variable: {name}")
+    return value
+
 
 # ---------------------------
 # 1. Connect to MySQL
 # ---------------------------
 try:
     conn = mysql.connector.connect(
-        host="mysql_movies",   # Service name in docker-compose.yml
-        user="root",
-        password="root",
-        database="moviesdb"
+        host=require_env("MYSQL_HOST"),   # Service name in docker-compose.yml
+        user=require_env("MYSQL_USER"),
+        password=require_env("MYSQL_PASSWORD"),
+        database=require_env("MYSQL_DATABASE")
     )
     cursor = conn.cursor()
     print("Connected to MySQL ✅")

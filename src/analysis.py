@@ -1,15 +1,24 @@
+import os
 import mysql.connector
 import matplotlib.pyplot as plt
 import pandas as pd
 from collections import Counter
 
+
+def require_env(name):
+    value = os.getenv(name)
+    if not value:
+        raise RuntimeError(f"Missing required environment variable: {name}")
+    return value
+
+
 def create_connection():
     """Create a database connection"""
     return mysql.connector.connect(
-        host="mysql_movies",
-        user="root",
-        password="root",
-        database="moviesdb"
+        host=require_env("MYSQL_HOST"),
+        user=require_env("MYSQL_USER"),
+        password=require_env("MYSQL_PASSWORD"),
+        database=require_env("MYSQL_DATABASE")
     )
 
 def plot_genre_distribution():
